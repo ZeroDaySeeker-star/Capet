@@ -1,0 +1,3 @@
+# Bloquer l'accès direct aux fichiers de configuration
+Order Allow,Deny
+Deny from all

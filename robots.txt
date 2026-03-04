@@ -1,0 +1,20 @@
+# Robots.txt pour CAPET
+# Site web officiel du Complexe d'Apprentissage et de Perfectionnement en Enseignement Technique
+
+User-agent: *
+Allow: /
+
+# Bloquer l'accès aux dossiers sensibles
+Disallow: /admin/
+Disallow: /api/
+Disallow: /config/
+Disallow: /sql/
+Disallow: /includes/
+Disallow: /uploads/
+
+# Bloquer les fichiers temporaires et de debug
+Disallow: /test_contact_debug.html
+Disallow: /DEBUG_FORMULAIRES.md
+
+# Sitemap
+Sitemap: https://www.capet.tg/sitemap.xml

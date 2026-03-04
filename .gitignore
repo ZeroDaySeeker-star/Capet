@@ -1,0 +1,64 @@
+# CAPET - Git Ignore File
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# Database backups
+*.sql
+*.sql.gz
+!sql/schema.sql
+!sql/add_inscriptions_table.sql
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Temporary files
+*.tmp
+*.temp
+*~
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-*
+*.swp
+*.swo
+
+# Node modules (if using npm)
+node_modules/
+package-lock.json
+
+# Uploads (keep directory but not content)
+uploads/*
+!uploads/.gitkeep
+
+# Debug files
+test_*.html
+DEBUG_*.md
+*.debug.*
+
+# OS files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Compiled files
+*.min.css
+*.min.js
+!assets/css/*.min.css
+!assets/js/*.min.js
