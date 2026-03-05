@@ -30,6 +30,7 @@ $current_page = basename($_SERVER['PHP_SELF'], '.php');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="CAPET - Complexe d'Apprentissage et de Perfectionnement en Enseignement Technique. École privée à Lomé, Togo. Primaire, Collège et Lycée.">
+    <title><?= htmlspecialchars($page_title ?? 'Accueil') ?> - CAPET | École Privée à Lomé, Togo</title>
     <meta property="og:title" content="<?= $page_title ?? 'Accueil' ?> - CAPET | École Privée à Lomé, Togo">
     <meta property="og:description" content="Complexe d'Apprentissage et de Perfectionnement en Enseignement Technique. Formation d'excellence, primaire, collège et lycée à Lomé.">
     <meta property="og:image" content="<?= SITE_URL ?>/assets/images/og-image.jpg">
@@ -51,7 +52,7 @@ $current_page = basename($_SERVER['PHP_SELF'], '.php');
             <div class="logo">
                 <img src="<?= SITE_URL ?>/assets/images/logo.png" alt="Logo CAPET" class="logo-image">
                 <div class="logo-text">
-                    <h1><?= htmlspecialchars($site_params['nom_site'] ?? 'CAPET') ?></h1>
+                    <span class="logo-name"><?= htmlspecialchars($site_params['nom_site'] ?? 'CAPET') ?></span>
                     <p>École Privée - Lomé, Togo</p>
                 </div>
             </div>

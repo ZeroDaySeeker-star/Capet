@@ -22,7 +22,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // 1. Sécurité : CSRF
 if (!isset($_POST['csrf_token']) || !verify_csrf_token($_POST['csrf_token'])) {
     http_response_code(403);
-    http_response_code(403);
     echo json_encode(['success' => false, 'message' => 'Erreur de sécurité (Session expirée). Actualisez la page.']);
     exit();
 }

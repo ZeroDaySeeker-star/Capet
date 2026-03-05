@@ -5,11 +5,11 @@
  */
 
 class Database {
-    // Paramètres de connexion
-    private $host = "localhost";
-    private $db_name = "capet_db";
-    private $username = "root";
-    private $password = ""; // XAMPP par défaut
+    // Paramètres de connexion (Production)
+    private $host = "localhost"; // Souvent 'localhost' chez l'hébergeur
+    private $db_name = "u490312446_capet_db";
+    private $username = "u490312446_CAPET";
+    private $password = "3+&$~wZV?oP"; // ⚠️ À REMPLACER PAR VOTRE MOT DE PASSE MYSQL ⚠️
     private $conn;
 
     /**

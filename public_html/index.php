@@ -8,7 +8,7 @@ require_once 'config/database.php';
 
 $page_title = 'Accueil';
 
-// Récupérer les 3 dernières actualités publiées
+// Récupérer les 3 dernières actualités et les programmes actifs
 try {
     $database = new Database();
     $db = $database->getConnection();
@@ -16,16 +16,12 @@ try {
     $query = "SELECT * FROM actualites WHERE publie = 1 ORDER BY date_publication DESC LIMIT 3";
     $stmt = $db->query($query);
     $actualites = $stmt->fetchAll();
-} catch (Exception $e) {
-    $actualites = [];
-}
-
-// Récupérer les programmes actifs
-try {
+    
     $query = "SELECT * FROM programmes WHERE actif = 1 ORDER BY ordre ASC, nom ASC";
     $stmt = $db->query($query);
     $programmes = $stmt->fetchAll();
 } catch (Exception $e) {
+    $actualites = [];
     $programmes = [];
 }
 
@@ -123,21 +119,21 @@ include 'includes/header.php';
                     <h3>Maternelle</h3>
                     <span class="badge badge-primaire">Primaire</span>
                     <p>Éveil et développement des tout-petits dans un environnement stimulant et sécurisé.</p>
-                    <a href="<?= SITE_URL ?>/levels.php#maternelle" class="btn btn-primary mt-2">En savoir plus</a>
+                    <a href="<?= SITE_URL ?>/levels.html#maternelle" class="btn btn-primary mt-2">En savoir plus</a>
                 </div>
                 <div class="card card-hover">
                     <div class="card-icon">📖</div>
                     <h3>Primaire</h3>
                     <span class="badge badge-primaire">Primaire</span>
                     <p>Fondations solides en français, mathématiques et sciences pour un parcours réussi.</p>
-                    <a href="<?= SITE_URL ?>/levels.php#primaire" class="btn btn-primary mt-2">En savoir plus</a>
+                    <a href="<?= SITE_URL ?>/levels.html#primaire" class="btn btn-primary mt-2">En savoir plus</a>
                 </div>
                 <div class="card card-hover">
                     <div class="card-icon">🎓</div>
                     <h3>Collège</h3>
                     <span class="badge badge-college">Collège</span>
                     <p>Approfondissement des connaissances et préparation au BEPC avec excellence.</p>
-                    <a href="<?= SITE_URL ?>/levels.php#college" class="btn btn-primary mt-2">En savoir plus</a>
+                    <a href="<?= SITE_URL ?>/levels.html#college" class="btn btn-primary mt-2">En savoir plus</a>
                 </div>
             <?php endif; ?>
         </div>

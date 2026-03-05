@@ -43,7 +43,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2024 CAPET. Tous droits réservés.</p>
+            <p>&copy; <?= date('Y') ?> CAPET. Tous droits réservés.</p>
         </div>
     </footer>
 

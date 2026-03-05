@@ -1049,3 +1049,251 @@ footer {
 .contact-social-links a:hover svg {
     fill: white !important;
 }
+
+/* === TABLEAUX === */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    font-size: 0.95rem;
+    background-color: var(--bg-white);
+}
+
+table thead {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+table thead th {
+    padding: 1rem 1.25rem;
+    text-align: left;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+table tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s ease;
+}
+
+table tbody tr:last-child {
+    border-bottom: none;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: var(--bg-light);
+}
+
+table tbody tr:hover {
+    background-color: rgba(59, 130, 246, 0.07);
+}
+
+table tbody td {
+    padding: 0.9rem 1.25rem;
+    color: var(--text-dark);
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+table tbody td strong {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* Wrapper responsive */
+div[style*="overflow-x: auto"] {
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 768px) {
+    table {
+        font-size: 0.85rem;
+    }
+
+    table thead th,
+    table tbody td {
+        padding: 0.7rem 0.85rem;
+    }
+}
+
+/* === LOGO SPAN (SEO - remplace h1 dans nav) === */
+.logo-name {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1;
+    display: block;
+}
+
+/* === HERO COMPACT (pages internes) === */
+.hero-small {
+    padding: 3.5rem var(--spacing-md) 3rem;
+    min-height: auto;
+}
+
+.hero-small h1 {
+    font-size: 2.2rem;
+}
+
+/* === SECTION FOND CLAIR === */
+section.bg-light,
+.bg-light {
+    background-color: var(--bg-light);
+}
+
+/* === BADGES DE NIVEAU === */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-primaire {
+    background-color: rgba(16, 185, 129, 0.12);
+    color: #065f46;
+}
+
+.badge-college {
+    background-color: rgba(59, 130, 246, 0.12);
+    color: #1e40af;
+}
+
+.badge-lycee {
+    background-color: rgba(245, 158, 11, 0.12);
+    color: #92400e;
+}
+
+/* === CARD HOVER VARIANT === */
+.card-hover {
+    cursor: pointer;
+}
+
+.card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--secondary-color);
+}
+
+/* === TEXT MUTED === */
+.text-muted {
+    color: var(--text-light) !important;
+    font-size: 0.9rem;
+}
+
+/* === EMPTY STATE === */
+.empty-state {
+    text-align: center;
+    padding: 5rem 2rem;
+}
+
+.empty-icon {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.empty-state h2 {
+    color: var(--primary-color);
+    margin-bottom: 0.75rem;
+}
+
+.empty-state p {
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+}
+
+/* === PAGINATION === */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+}
+
+.pagination-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    color: var(--text-dark);
+    font-weight: 500;
+    font-size: 0.95rem;
+    background-color: var(--bg-white);
+    transition: var(--transition);
+}
+
+.pagination-link:hover {
+    background-color: var(--secondary-color);
+    color: white;
+    border-color: var(--secondary-color);
+}
+
+.pagination-link.active {
+    background-color: var(--secondary-color);
+    color: white;
+    border-color: var(--secondary-color);
+    pointer-events: none;
+}
+
+/* === ANIMATIONS TOAST (déplacées depuis JS) === */
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* === HERO BUTTONS RESPONSIVE === */
+@media (max-width: 640px) {
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .btn-large {
+        width: 100%;
+        max-width: 340px;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+}
