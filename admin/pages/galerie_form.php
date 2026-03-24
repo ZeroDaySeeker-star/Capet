@@ -103,20 +103,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             'size' => $_FILES['images']['size'][$i]
                         ];
                         
-                        $upload_result = upload_image($file, 'uploads/galerie/');
+                        $upload_result = upload_media($file, 'uploads/galerie/');
                         
                         if ($upload_result['success']) {
                             $titre = sanitize_input($_POST['titre'] ?? '') ?: pathinfo($file['name'], PATHINFO_FILENAME);
                             $categorie = sanitize_input($_POST['categorie'] ?? 'general');
+                            $type = $upload_result['type'];
                             
-                            $query = "INSERT INTO galerie (titre, fichier, categorie) VALUES (:titre, :fichier, :categorie)";
+                            $query = "INSERT INTO galerie (titre, fichier, type, categorie) VALUES (:titre, :fichier, :type, :categorie)";
                             $stmt = $db->prepare($query);
                             $stmt->bindParam(':titre', $titre);
                             $stmt->bindParam(':fichier', $upload_result['filename']);
+                            $stmt->bindParam(':type', $type);
                             $stmt->bindParam(':categorie', $categorie);
                             $stmt->execute();
                             
                             $uploaded_count++;
+                        } else {
+                            $errors[] = "Erreur pour " . $file['name'] . " : " . $upload_result['error'];
                         }
                     }
                 }
@@ -162,9 +166,16 @@ include '../includes/header.php';
         <div class="form-card">
             <h2>Image actuelle</h2>
             <div class="current-image">
-                <img src="../../uploads/galerie/<?= escape_html($image['fichier']) ?>" 
-                     alt="<?= escape_html($image['titre']) ?>" 
-                     style="max-width: 400px; border-radius: 8px; box-shadow: var(--shadow-md);">
+                <?php if ($image['type'] === 'video'): ?>
+                    <video src="<?= SITE_URL ?>/uploads/galerie/<?= escape_html($image['fichier']) ?>" 
+                           controls muted
+                           style="max-width: 400px; border-radius: 8px; box-shadow: var(--shadow-md);">
+                    </video>
+                <?php else: ?>
+                    <img src="<?= SITE_URL ?>/uploads/galerie/<?= escape_html($image['fichier']) ?>" 
+                         alt="<?= escape_html($image['titre']) ?>" 
+                         style="max-width: 400px; border-radius: 8px; box-shadow: var(--shadow-md);">
+                <?php endif; ?>
             </div>
         </div>
         
@@ -199,9 +210,9 @@ include '../includes/header.php';
             <h2>Sélectionner les images</h2>
             
             <div class="form-group">
-                <label for="images">Images *</label>
-                <input type="file" id="images" name="images[]" accept="image/*" multiple required>
-                <small>Vous pouvez sélectionner plusieurs images à la fois (max 5 MB par image)</small>
+                <label for="images">Médias (Photos ou Vidéos 4K) *</label>
+                <input type="file" id="images" name="images[]" accept="image/*,video/*" multiple required>
+                <small>Vous pouvez sélectionner plusieurs images ou vidéos à la fois (max 1 Go par fichier)</small>
             </div>
             
             <div class="upload-preview" id="uploadPreview"></div>
@@ -368,6 +379,14 @@ document.getElementById('images')?.addEventListener('change', function(e) {
                 preview.appendChild(img);
             };
             reader.readAsDataURL(file);
+        } else if (file.type.startsWith('video/')) {
+            const video = document.createElement('video');
+            video.src = URL.createObjectURL(file);
+            video.muted = true;
+            video.autoplay = false;
+            video.style.maxWidth = '150px';
+            video.style.borderRadius = '8px';
+            preview.appendChild(video);
         }
     });
 });

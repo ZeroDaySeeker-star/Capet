@@ -34,10 +34,10 @@ if (!empty($_POST['fax'])) {
 
 $errors = [];
 
-// Helper
+// Helper - stocke les données brutes (pas de htmlspecialchars, l'encodage se fait à l'affichage)
 function get_input($key, $required = false, $error_msg = '') {
     global $errors;
-    $val = sanitize_input($_POST[$key] ?? '');
+    $val = trim(stripslashes($_POST[$key] ?? ''));
     if ($required && empty($val)) $errors[] = $error_msg;
     return $val;
 }

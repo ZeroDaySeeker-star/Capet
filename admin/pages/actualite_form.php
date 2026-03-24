@@ -64,8 +64,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $date_publication = date('Y-m-d', strtotime($date_publication));
     }
     
-    // Générer le slug à partir du titre
+    // Générer le slug à partir du titre (avec suffixe unique pour éviter les collisions)
     $slug = strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $titre)));
+    if (!$is_edit) {
+        $slug .= '-' . substr(uniqid(), -5);
+    }
     
     // Validation
     $errors = [];
@@ -183,7 +186,7 @@ include '../includes/header.php';
         
         <?php if (!empty($actualite['image'])): ?>
         <div class="current-image">
-            <img src="../../uploads/actualites/<?= escape_html($actualite['image']) ?>" 
+            <img src="<?= SITE_URL ?>/uploads/actualites/<?= escape_html($actualite['image']) ?>" 
                  alt="Image actuelle" style="max-width: 300px; border-radius: 8px;">
             <p><small>Image actuelle</small></p>
         </div>

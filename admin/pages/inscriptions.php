@@ -116,7 +116,7 @@ include '../includes/header.php';
                         <td><?= format_datetime($ins['created_at']) ?></td>
                         <td>
                             <div class="action-buttons">
-                                <button onclick="viewInscription(<?= htmlspecialchars(json_encode($ins), ENT_QUOTES, 'UTF-8') ?>)" 
+                                <button onclick="viewInscription(<?= json_encode($ins, JSON_HEX_QUOT | JSON_HEX_APOS) ?>)" 
                                         class="btn btn-sm btn-info" title="Détails">👁️</button>
                                         
                                 <form method="POST" style="display:inline;" onsubmit="return confirm('Confirmer la suppression ?');">

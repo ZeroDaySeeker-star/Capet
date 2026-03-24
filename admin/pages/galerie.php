@@ -31,7 +31,7 @@ include '../includes/header.php';
 
 <div class="page-header">
     <h1 class="page-title">🖼️ Galerie Photos</h1>
-    <a href="galerie_form.php" class="btn btn-primary">📸 Ajouter des images</a>
+    <a href="galerie_form" class="btn btn-primary">📸 Ajouter des images</a>
 </div>
 
 <div class="gallery-grid">
@@ -45,10 +45,19 @@ include '../includes/header.php';
         <?php foreach ($images as $img): ?>
         <div class="gallery-item">
             <div class="gallery-image">
-                <img src="../../uploads/<?= escape_html($img['fichier']) ?>" alt="<?= escape_html($img['titre']) ?>">
+                <?php if ($img['type'] === 'video'): ?>
+                    <video src="<?= SITE_URL ?>/uploads/galerie/<?= escape_html($img['fichier']) ?>" muted style="width:100%; height:100%; object-fit:cover;"></video>
+                    <div class="video-badge">▶ Video</div>
+                <?php else: ?>
+                    <img src="<?= SITE_URL ?>/uploads/galerie/<?= escape_html($img['fichier']) ?>" alt="<?= escape_html($img['titre']) ?>">
+                <?php endif; ?>
                 <div class="gallery-overlay">
-                    <button class="btn-icon-white" onclick="location.href='galerie_form.php?id=<?= $img['id'] ?>'" title="Modifier">✏️</button>
-                    <button class="btn-icon-white" onclick="if(confirm('Supprimer cette image ?')) location.href='galerie_delete.php?id=<?= $img['id'] ?>'" title="Supprimer">🗑️</button>
+                    <button class="btn-icon-white" onclick="location.href='galerie_form?id=<?= $img['id'] ?>'" title="Modifier">✏️</button>
+                    <form method="POST" action="galerie_delete" style="display:inline;" onsubmit="return confirm('Supprimer cet élément ?')">
+                        <input type="hidden" name="csrf_token" value="<?= generate_csrf_token() ?>">
+                        <input type="hidden" name="id" value="<?= $img['id'] ?>">
+                        <button type="submit" class="btn-icon-white" title="Supprimer">🗑️</button>
+                    </form>
                 </div>
             </div>
             <div class="gallery-info">
@@ -170,6 +179,19 @@ include '../includes/header.php';
 
 .empty-state p {
     color: var(--text-light);
+}
+.video-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--secondary-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    z-index: 5;
+    box-shadow: var(--shadow-sm);
 }
 </style>
 

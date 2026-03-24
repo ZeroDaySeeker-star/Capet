@@ -24,7 +24,7 @@ date_default_timezone_set('Africa/Lome');
 // URLs
 $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? "https" : "http";
 $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
-define('SITE_URL', $protocol . '://' . (strpos($host, 'capet-togo.com') !== false ? $host : $host . '/capet/public_html'));
+define('SITE_URL', $protocol . '://' . (strpos($host, 'capet-togo.com') !== false ? $host : $host . '/capet'));
 define('ADMIN_URL', SITE_URL . '/admin');
 define('API_URL', SITE_URL . '/api');
 

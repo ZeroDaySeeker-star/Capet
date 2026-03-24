@@ -6,10 +6,10 @@
 
 class Database {
     // Paramètres de connexion (Production)
-    private $host = "localhost"; // Souvent 'localhost' chez l'hébergeur
+    private $host = "localhost"; 
     private $db_name = "u490312446_capet_db";
     private $username = "u490312446_CAPET";
-    private $password = "3+&$~wZV?oP"; // ⚠️ À REMPLACER PAR VOTRE MOT DE PASSE MYSQL ⚠️
+    private $password = "3+&$~wZV?oP"; 
     private $conn;
 
     /**

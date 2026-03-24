@@ -35,7 +35,7 @@ include '../includes/header.php';
 
 <div class="page-header">
     <h1 class="page-title">📰 Actualités</h1>
-    <a href="actualite_form.php" class="btn btn-primary">➕ Nouvelle actualité</a>
+    <a href="actualite_form" class="btn btn-primary">➕ Nouvelle actualité</a>
 </div>
 
 <div class="actualites-grid">
@@ -50,7 +50,7 @@ include '../includes/header.php';
         <div class="actu-card">
             <?php if ($actu['image']): ?>
                 <div class="actu-image">
-                    <img src="../../uploads/<?= escape_html($actu['image']) ?>" alt="<?= escape_html($actu['titre']) ?>">
+                    <img src="<?= SITE_URL ?>/uploads/<?= escape_html($actu['image']) ?>" alt="<?= escape_html($actu['titre']) ?>">
                 </div>
             <?php endif; ?>
             
@@ -71,9 +71,12 @@ include '../includes/header.php';
                 <div class="actu-footer">
                     <span class="actu-author">Par <?= escape_html($actu['auteur_nom'] ?? 'Inconnu') ?></span>
                     <div class="actu-actions">
-                        <a href="actualite_form.php?id=<?= $actu['id'] ?>" class="btn-icon" title="Modifier">✏️</a>
-                        <a href="actualite_delete.php?id=<?= $actu['id'] ?>" class="btn-icon" title="Supprimer" 
-                           onclick="return confirm('Supprimer cette actualité ?')">🗑️</a>
+                        <a href="actualite_form?id=<?= $actu['id'] ?>" class="btn-icon" title="Modifier">✏️</a>
+                        <form method="POST" action="actualite_delete" style="display:inline;" onsubmit="return confirm('Supprimer cette actualité ?')">
+                            <input type="hidden" name="csrf_token" value="<?= generate_csrf_token() ?>">
+                            <input type="hidden" name="id" value="<?= $actu['id'] ?>">
+                            <button type="submit" class="btn-icon" title="Supprimer" style="border:none; cursor:pointer;">🗑️</button>
+                        </form>
                     </div>
                 </div>
             </div>
